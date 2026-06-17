@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;background:#f4efe4;color:#221d17;-webkit-font-smoothing:antialiased;line-height:1.55}
+  ::selection{background:#b4452f;color:#fff}
+  @keyframes scrimIn{from{opacity:0}to{opacity:1}}
+  @keyframes panelIn{from{transform:translateX(36px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes fadeUp{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .drawerScroll::-webkit-scrollbar{width:10px}
+  .drawerScroll::-webkit-scrollbar-thumb{background:#d8d0bf;border-radius:8px;border:3px solid #fffdf8}
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+  <!-- NAV -->
+  <header style="position:sticky;top:0;z-index:40;background:rgba(244,239,228,.88);backdrop-filter:blur(10px);border-bottom:1px solid #e3dccd">
+    <div style="max-width:1160px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#221d17">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid #221d17;border-radius:6px;font-family:'Spectral',serif;font-weight:600;font-size:14px;letter-spacing:.02em">AL</span>
+        <span style="font-weight:600;font-size:14.5px;letter-spacing:.01em">American Literature <span style="color:#9b9081;font-weight:500">&amp; Composition</span></span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:28px">
+        <a href="#arc" style="text-decoration:none;color:#564e43;font-size:13.5px;font-weight:500">Scope &amp; sequence</a>
+        <a href="#class" style="text-decoration:none;color:#564e43;font-size:13.5px;font-weight:500">The class period</a>
+        <a href="#approach" style="text-decoration:none;color:#564e43;font-size:13.5px;font-weight:500">Differentiation</a>
+        <span style="font-size:12px;font-weight:600;color:#b4452f;border:1px solid #e0c4ba;background:#faf0ec;padding:5px 11px;border-radius:100px">UDL</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" style="max-width:1160px;margin:0 auto;padding:84px 32px 64px">
+    <div style="display:flex;align-items:center;gap:10px;color:#b4452f;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px">
+      <span>&#9670;</span><span>A 27-week curriculum, designed around Universal Design for Learning</span>
+    </div>
+    <h1 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-0.02em;margin:0 0 26px;max-width:16ch">A year of American voices, sequenced so every learner can climb.</h1>
+    <p style="font-size:clamp(17px,2vw,20px);line-height:1.6;color:#564e43;max-width:60ch;margin:0 0 44px">Twenty-seven weeks of short stories, poems, and speeches — each built on a 50-minute routine, a single literary device taught in depth, and three homework paths so students self-select their challenge without ever being singled out.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:#e3dccd;border:1px solid #e3dccd;border-radius:14px;overflow:hidden">
+      <div style="background:#fffdf8;padding:24px 26px">
+        <div style="font-family:'Spectral',serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-0.02em">27</div>
+        <div style="margin-top:8px;font-size:13.5px;color:#6f675b">weeks, each a complete unit</div>
+      </div>
+      <div style="background:#fffdf8;padding:24px 26px">
+        <div style="font-family:'Spectral',serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-0.02em">50<span style="font-size:20px;color:#9b9081"> min</span></div>
+        <div style="margin-top:8px;font-size:13.5px;color:#6f675b">a six-part class routine</div>
+      </div>
+      <div style="background:#fffdf8;padding:24px 26px">
+        <div style="font-family:'Spectral',serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-0.02em">3</div>
+        <div style="margin-top:8px;font-size:13.5px;color:#6f675b">differentiated paths every week</div>
+      </div>
+      <div style="background:#fffdf8;padding:24px 26px">
+        <div style="font-family:'Spectral',serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-0.02em">20<span style="font-size:20px;color:#9b9081">+</span></div>
+        <div style="margin-top:8px;font-size:13.5px;color:#6f675b">literary devices, spiraled</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARC / SCOPE & SEQUENCE -->
+  <section id="arc" style="border-top:1px solid #e3dccd;background:#efe9db">
+    <div style="max-width:1160px;margin:0 auto;padding:72px 32px 80px">
+      <div style="display:flex;align-items:center;gap:10px;color:#b4452f;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">
+        <span>&#9670;</span><span>Scope &amp; sequence</span>
+      </div>
+      <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-0.015em;margin:0 0 16px;max-width:22ch">The whole year, and the threads running through it.</h2>
+      <p style="font-size:16.5px;color:#564e43;max-width:62ch;margin:0 0 30px">Devices aren't taught once and dropped — they return at rising intensity. Follow a thread to see the spiral, or open any week for the full lesson and its design rationale.</p>
+
+      <!-- thread filter -->
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px">
+        <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="8">
+          <button onClick="{{ chip.onClick }}" style="{{ chip.style }}" style-hover="border-color:#b4452f;color:#b4452f">{{ chip.label }}</button>
+        </sc-for>
+      </div>
+      <div style="min-height:24px;margin-bottom:30px;font-size:15px;line-height:1.55;color:#6a5f51;max-width:74ch;font-style:italic;font-family:'Spectral',serif">{{ arcCaption }}</div>
+
+      <!-- week grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px">
+        <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="12">
+          <div style="opacity:{{ t.opacity }};transition:opacity .3s">
+            <button onClick="{{ t.onClick }}" style="position:relative;width:100%;text-align:left;cursor:pointer;background:#fffdf8;border:1px solid #e3dccd;border-radius:12px;padding:16px 16px 17px;display:flex;flex-direction:column;gap:9px;min-height:158px;font:inherit;color:inherit;overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s" style-hover="transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,30,15,.10);border-color:#cdbfa6">
+              <sc-if value="{{ t.threaded }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#b4452f"></span>
+              </sc-if>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span style="font-size:11px;font-weight:700;letter-spacing:.13em;color:#a99f8d">WEEK {{ t.num }}</span>
+                <sc-if value="{{ t.threaded }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#b4452f;background:#faf0ec;border:1px solid #ecd6cd;padding:2px 7px;border-radius:100px">{{ t.orderLabel }}</span>
+                </sc-if>
+              </div>
+              <div style="font-family:'Spectral',serif;font-weight:600;font-size:18px;line-height:1.18;letter-spacing:-0.01em">{{ t.text }}</div>
+              <div style="font-size:12.5px;color:#8a8073;margin-top:-2px">{{ t.author }}</div>
+              <div style="font-size:12.5px;color:#6f675b;line-height:1.4;flex:1">{{ t.theme }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:2px">
+                <sc-for list="{{ t.devices }}" as="d" hint-placeholder-count="2">
+                  <span style="font-size:11px;color:#7a7163;background:#f1ece0;border:1px solid #e6ddcc;padding:2px 8px;border-radius:6px">{{ d }}</span>
+                </sc-for>
+              </div>
+            </button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASS PERIOD -->
+  <section id="class" style="border-top:1px solid #e3dccd">
+    <div style="max-width:1160px;margin:0 auto;padding:72px 32px 80px">
+      <div style="display:flex;align-items:center;gap:10px;color:#b4452f;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">
+        <span>&#9670;</span><span>Inside the 50 minutes</span>
+      </div>
+      <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-0.015em;margin:0 0 16px;max-width:24ch">One predictable routine, repeated every single day.</h2>
+      <p style="font-size:16.5px;color:#564e43;max-width:62ch;margin:0 0 38px">Predictability is an accessibility feature. The same six beats run each class, so cognitive energy goes to the literature, not to figuring out what happens next.</p>
+
+      <div style="display:flex;height:64px;border-radius:12px;overflow:hidden;border:1px solid #e3dccd;margin-bottom:26px">
+        <div style="flex:5;background:#e9d8b0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#6b5a30">5</div>
+        <div style="flex:15;background:#b4452f;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.02em">15 &middot; Slide presentation</div>
+        <div style="flex:10;background:#c98a4a;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">10</div>
+        <div style="flex:10;background:#7a9a6f;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">10</div>
+        <div style="flex:5;background:#8a8073;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">5</div>
+        <div style="flex:5;background:#c9bfa9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5a5142">5</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(244px,1fr));gap:1px;background:#e3dccd;border:1px solid #e3dccd;border-radius:14px;overflow:hidden">
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#e9d8b0;display:inline-block"></span><span style="font-weight:600;font-size:15px">Opening &amp; check-in</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">5m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">A settled, familiar start — routine and a quick read of the room.</p>
+        </div>
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#b4452f;display:inline-block"></span><span style="font-weight:600;font-size:15px">Slide presentation</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">15m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">Author, story context, the device of the week, and guided reading excerpts.</p>
+        </div>
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#c98a4a;display:inline-block"></span><span style="font-weight:600;font-size:15px">Discussion</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">10m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">Open questions that connect the text to students' own lives.</p>
+        </div>
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#7a9a6f;display:inline-block"></span><span style="font-weight:600;font-size:15px">Classwork &amp; activities</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">10m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">Hands-on stations — multiple ways to engage with the same idea.</p>
+        </div>
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#8a8073;display:inline-block"></span><span style="font-weight:600;font-size:15px">Grammar instruction</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">5m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">A focused mini-lesson, each week building toward composition.</p>
+        </div>
+        <div style="background:#fffdf8;padding:22px 24px">
+          <div style="display:flex;align-items:baseline;gap:8px"><span style="width:11px;height:11px;border-radius:3px;background:#c9bfa9;display:inline-block"></span><span style="font-weight:600;font-size:15px">Homework prep &amp; preview</span><span style="margin-left:auto;font-family:'Spectral',serif;font-weight:600;color:#9b9081">5m</span></div>
+          <p style="margin:10px 0 0;font-size:13.5px;color:#6f675b;line-height:1.5">Students choose their path and preview what's coming next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH / DIFFERENTIATION -->
+  <section id="approach" style="border-top:1px solid #e3dccd;background:#221d17;color:#f4efe4">
+    <div style="max-width:1160px;margin:0 auto;padding:76px 32px 84px">
+      <div style="display:flex;align-items:center;gap:10px;color:#e0916f;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px">
+        <span>&#9670;</span><span>Differentiation, by design</span>
+      </div>
+      <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-0.015em;margin:0 0 16px;max-width:24ch;color:#fcfaf5">Three paths every week, so no one is singled out.</h2>
+      <p style="font-size:16.5px;color:#c7bfb0;max-width:64ch;margin:0 0 42px">Every week ends with the same three homework options. Students self-select the challenge that fits — the differentiation is built into the menu, not assigned to a child.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:60px">
+        <div style="background:#2c2620;border:1px solid #3c352c;border-top:3px solid #6f9fd0;border-radius:14px;padding:26px 26px 28px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:34px;height:34px;border-radius:8px;background:#6f9fd0;color:#15273a;display:inline-flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-weight:700;font-size:17px">A</span><span style="font-weight:600;font-size:16px;color:#fcfaf5">Analytical</span></div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#bcb3a4">Essay and analysis tasks for students ready to take on abstract literary work.</p>
+        </div>
+        <div style="background:#2c2620;border:1px solid #3c352c;border-top:3px solid #e0916f;border-radius:14px;padding:26px 26px 28px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:34px;height:34px;border-radius:8px;background:#e0916f;color:#3a1d12;display:inline-flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-weight:700;font-size:17px">B</span><span style="font-weight:600;font-size:16px;color:#fcfaf5">Creative</span></div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#bcb3a4">Story, dialogue, or artistic response for expression-oriented learners.</p>
+        </div>
+        <div style="background:#2c2620;border:1px solid #3c352c;border-top:3px solid #8fb586;border-radius:14px;padding:26px 26px 28px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="width:34px;height:34px;border-radius:8px;background:#8fb586;color:#1d2e18;display:inline-flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-weight:700;font-size:17px">C</span><span style="font-weight:600;font-size:16px;color:#fcfaf5">Scaffolded</span></div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#bcb3a4">A structured worksheet with word banks and sentence starters for students who need support.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px">
+        <div>
+          <h3 style="font-family:'Spectral',serif;font-weight:600;font-size:21px;color:#fcfaf5;margin:0 0 6px">Multiple means of expression</h3>
+          <p style="font-size:13.5px;color:#9c9384;margin:0 0 18px">Students can show what they know in the format that fits them.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-size:13px;color:#e7dfce;border:1px solid #443c32;border-radius:100px;padding:6px 13px">Traditional writing</span>
+            <span style="font-size:13px;color:#e7dfce;border:1px solid #443c32;border-radius:100px;padding:6px 13px">Visual representations</span>
+            <span style="font-size:13px;color:#e7dfce;border:1px solid #443c32;border-radius:100px;padding:6px 13px">Verbal explanations</span>
+            <span style="font-size:13px;color:#e7dfce;border:1px solid #443c32;border-radius:100px;padding:6px 13px">Creative interpretations</span>
+            <span style="font-size:13px;color:#e7dfce;border:1px solid #443c32;border-radius:100px;padding:6px 13px">Physical demonstrations</span>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-family:'Spectral',serif;font-weight:600;font-size:21px;color:#fcfaf5;margin:0 0 6px">Supports, always available</h3>
+          <p style="font-size:13.5px;color:#9c9384;margin:0 0 18px">Standing accommodations no student has to ask for.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px 22px">
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Sentence starters</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Visual anchor charts</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Partner support options</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Extended time as needed</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Choice in expression format</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Movement breaks built in</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Quiet processing spaces</div>
+            <div style="display:flex;gap:9px;font-size:13.5px;color:#d7cfbe"><span style="color:#e0916f">&#9670;</span>Technology aids available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid #e3dccd">
+    <div style="max-width:1160px;margin:0 auto;padding:34px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div style="font-size:13px;color:#8a8073">American Literature &amp; Composition &middot; A UDL curriculum design</div>
+      <div style="font-size:13px;color:#8a8073;display:flex;align-items:center;gap:8px"><span style="color:#b4452f">&#9670;</span>Learning experience design by Amy Sullivan</div>
+    </div>
+  </footer>
+
+  <!-- DRAWER -->
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end">
+      <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;background:rgba(28,22,14,.42);backdrop-filter:blur(2px);animation:scrimIn .25s ease"></div>
+      <div class="drawerScroll" style="position:relative;width:min(580px,100%);height:100%;overflow-y:auto;background:#f7f3ea;box-shadow:-20px 0 60px rgba(28,22,14,.28);animation:panelIn .32s cubic-bezier(.2,.7,.3,1)">
+
+        <div style="position:sticky;top:0;z-index:2;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e6ddcc;padding:18px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <div style="display:flex;align-items:center;gap:11px">
+            <span style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#b4452f">WEEK {{ d.num }}</span>
+            <span style="font-size:12.5px;color:#9b9081">{{ d.theme }}</span>
+          </div>
+          <button onClick="{{ closeDrawer }}" style="border:1px solid #ddd3c0;background:#fffdf8;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;color:#6f675b;display:flex;align-items:center;justify-content:center" style-hover="border-color:#b4452f;color:#b4452f">&#10005;</button>
+        </div>
+
+        <div style="padding:28px 30px 56px">
+          <h3 style="font-family:'Spectral',serif;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-0.015em;margin:0 0 8px">{{ d.text }}</h3>
+          <sc-if value="{{ d.hasAuthor }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:15px;color:#8a8073;font-style:italic;font-family:'Spectral',serif;margin-bottom:22px">{{ d.author }}</div>
+          </sc-if>
+
+          <!-- devices + grammar -->
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">
+            <sc-for list="{{ d.devices }}" as="dev" hint-placeholder-count="2">
+              <span style="font-size:12.5px;font-weight:600;color:#8a3a27;background:#f6e7e1;border:1px solid #ecd0c6;padding:5px 11px;border-radius:7px">{{ dev }}</span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ d.hasGrammar }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:13.5px;color:#6f675b;margin-bottom:28px"><span style="color:#a99f8d">Grammar focus &mdash;</span> {{ d.grammar }}</div>
+          </sc-if>
+
+          <!-- discussion -->
+          <sc-if value="{{ d.hasDiscussion }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:28px">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#a99f8d;text-transform:uppercase;margin-bottom:12px">Discussion</div>
+              <div style="display:flex;flex-direction:column;gap:11px">
+                <sc-for list="{{ d.discussion }}" as="q" hint-placeholder-count="3">
+                  <div style="display:flex;gap:12px;align-items:flex-start">
+                    <span style="flex:none;width:22px;height:22px;border-radius:6px;background:#efe7d8;color:#9b8a6e;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px">{{ q.n }}</span>
+                    <span style="font-size:14.5px;line-height:1.5;color:#3f382e">{{ q.text }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- stations -->
+          <sc-if value="{{ d.hasStations }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:28px">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#a99f8d;text-transform:uppercase;margin-bottom:12px">Classwork stations</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <sc-for list="{{ d.stations }}" as="s" hint-placeholder-count="4">
+                  <div style="background:#fffdf8;border:1px solid #e6ddcc;border-radius:10px;padding:13px 14px;font-size:13px;line-height:1.45;color:#4a4338"><span style="font-weight:600;color:#221d17">{{ s.title }}</span>{{ s.rest }}</div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- homework path toggle -->
+          <sc-if value="{{ d.hasHomework }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:28px">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#a99f8d;text-transform:uppercase;margin-bottom:12px">Differentiated homework &mdash; choose a path</div>
+              <div style="display:flex;gap:7px;margin-bottom:14px">
+                <sc-for list="{{ d.paths }}" as="p" hint-placeholder-count="3">
+                  <button onClick="{{ p.onClick }}" style="{{ p.btnStyle }}">
+                    <span style="font-family:'Spectral',serif;font-weight:700">{{ p.key }}</span>
+                    <span style="font-size:12.5px;font-weight:600">{{ p.type }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <div style="background:#fffdf8;border:1px solid #e6ddcc;border-left:4px solid {{ d.activeColor }};border-radius:10px;padding:16px 18px">
+                <div style="font-size:11.5px;font-weight:700;letter-spacing:.04em;color:{{ d.activeColor }};margin-bottom:7px">PATH {{ d.activeKey }} &middot; {{ d.activeType }}</div>
+                <div style="font-size:15px;line-height:1.5;color:#332d24;margin-bottom:8px">{{ d.activeTask }}</div>
+                <div style="font-size:12.5px;color:#8a8073;line-height:1.45">{{ d.activeNote }}</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- presentation / portfolio requirements (weeks 26-27) -->
+          <sc-if value="{{ d.hasReqs }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:28px">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#a99f8d;text-transform:uppercase;margin-bottom:12px">{{ d.reqTitle }}</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <sc-for list="{{ d.reqs }}" as="r" hint-placeholder-count="4">
+                  <div style="display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.5;color:#3f382e"><span style="color:#b4452f;margin-top:1px">&#9670;</span>{{ r }}</div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- class structure (weeks 26-27) -->
+          <sc-if value="{{ d.hasStructure }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-bottom:28px">
+              <div style="font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#a99f8d;text-transform:uppercase;margin-bottom:12px">The class period</div>
+              <div style="display:flex;flex-direction:column;gap:1px;background:#e6ddcc;border:1px solid #e6ddcc;border-radius:10px;overflow:hidden">
+                <sc-for list="{{ d.structure }}" as="seg" hint-placeholder-count="4">
+                  <div style="background:#fffdf8;padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+                    <span style="font-size:13.5px;color:#3f382e">{{ seg.segment }}</span>
+                    <span style="font-family:'Spectral',serif;font-weight:600;font-size:14px;color:#9b8a6e">{{ seg.minutes }}m</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- design rationale -->
+          <div style="background:#efe7d6;border:1px solid #e2d7bf;border-radius:12px;padding:20px 22px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.13em;color:#9b8a6e;text-transform:uppercase;margin-bottom:11px"><span style="color:#b4452f">&#9670;</span>Why it's sequenced here</div>
+            <p style="margin:0;font-family:'Spectral',serif;font-size:16px;line-height:1.6;color:#4a4034;font-style:italic">{{ d.designNote }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+const PATHS = {
+  A: { type: 'Analytical', note: 'Essay or analysis tasks for students ready for abstract literary work.', color: '#34618e' },
+  B: { type: 'Creative', note: 'Story, dialogue, or artistic response for expression-oriented learners.', color: '#b8553a' },
+  C: { type: 'Scaffolded', note: 'A structured worksheet with word banks, sentence starters, and fill-in formats for students needing support.', color: '#4e7d5a' },
+};
+
+const THREADS = {
+  symbolism:     { label: 'Symbolism', weeks: [2,6,22,25], note: 'A painted leaf, a family quilt, a scarlet ibis, an evening walk \u2014 symbolism returns four times, each text asking students to read an object as meaning at a higher intensity.' },
+  metaphor:      { label: 'Metaphor', weeks: [1,4,16], note: 'From a single metaphor in a short poem, to an extended metaphor across a whole narrative, to structure itself as metaphor \u2014 the abstraction load rises deliberately.' },
+  irony:         { label: 'Irony', weeks: [2,9,23], note: 'Situational, then dramatic, then the irony of a title \u2014 the same device studied through three distinct lenses across the year.' },
+  foreshadowing: { label: 'Foreshadowing', weeks: [7,22], note: 'Introduced as an active clue-hunt, then revisited at full intensity in the year\u2019s most emotionally demanding text.' },
+  minimalism:    { label: 'Minimalism', weeks: [8,12], note: 'Hemingway\u2019s iceberg first, then Hughes \u2014 reading the unsaid, scaffolded by very short texts before the emotion turns adult.' },
+  dystopia:      { label: 'Dystopia', weeks: [14,25], note: 'Science-fiction social commentary opens a thread that closes the literature year with a sophisticated individual-vs-society reading.' },
+  humor:         { label: 'Humor', weeks: [11,13,17,20], note: 'Tall tale, gentle satire, cultural comedy, then humor mechanics made explicit \u2014 comedy treated as a craft and studied across the year.' },
+};
+
+const WEEKS = [
+  { week:1, theme:'Perseverance and Encouragement', text:'Don\u2019t Quit', author:'Edgar A. Guest', devices:['Metaphor','Imagery','Rhyme Scheme (AABB)'], grammar:'Complete Sentences',
+    discussion:['How does the AABB pattern affect the poem\u2019s message?','Which metaphor speaks to you most?','Why did Guest choose a simple rhyme scheme, and how does rhythm create momentum?'],
+    stations:['Rhyme Scheme Practice: mark AABB pattern, create own verse','Metaphor Creation: write a 4-line AABB stanza with a metaphor','Rhythm & Rhyme: find rhyming words, practice meter','Poetry Analysis: label metaphors, imagery, and rhyme scheme'],
+    homework:{A:'Write an AABB poem about perseverance (8 lines minimum)',B:'Creative story using metaphors and imagery',C:'Structured worksheet on literary devices and rhyme'},
+    note:'Opens the year with the most accessible device set \u2014 rhyme and metaphor in a short, memorable poem \u2014 so every student succeeds before the analysis load increases.' },
+  { week:2, theme:'Hope and Sacrificial Love', text:'The Last Leaf', author:'O. Henry', devices:['Symbolism','Situational Irony'], grammar:'Comma Rules',
+    discussion:['What does the painted leaf really represent?','What were each character\u2019s motivations?','When is sacrifice an act of love? Modern examples.'],
+    stations:['Symbol Hunt: find/create modern symbols','Irony Examples: real-life situational irony','Leaf Art: create symbolic artwork','Character Letters: write as Sue, Johnsy, or Behrman'],
+    homework:{A:'Symbol analysis of 3 personal objects',B:'Rewrite the ending without irony',C:'Structured worksheet'},
+    note:'Introduces symbolism and irony through a short story with a famous twist ending \u2014 the surprise makes the abstract concept of irony concrete and memorable.' },
+  { week:3, theme:'Compassion and Empathy', text:'Stray', author:'Cynthia Rylant', devices:['Characterization (S.T.E.A.L.)','Mood'], grammar:'Subject-Verb Agreement',
+    discussion:['Why does Dad change his mind?','How do we show we care? Compassion continuum activity.','How do family perspectives differ in the story?'],
+    stations:['Character Interview: questions for Doris','Mood Board: create atmosphere collage','Indirect Description: show without telling','Dialogue Writing: reveal character through speech'],
+    homework:{A:'Character web with S.T.E.A.L. analysis',B:'Rewrite a scene changing the mood completely',C:'Structured worksheet'},
+    note:'Teaches the S.T.E.A.L. characterization method on a relatable, emotionally warm text \u2014 gives students a reusable analysis tool early that recurs across later weeks.' },
+  { week:4, theme:'Perseverance and Compassion', text:'A Worn Path', author:'Eudora Welty', devices:['Extended Metaphor','Dialect'], grammar:'Capitalization Rules',
+    discussion:['Why does Phoenix make this journey?','How does each obstacle map to a life difficulty?','Modern journey parallels.'],
+    stations:['Journey Maps: create a personal challenge journey','Phoenix\u2019s Helpers: design support encounters','Modern Journeys: connect to today','Movement Story: physical interpretation'],
+    homework:{A:'Journey narrative with extended metaphor',B:'Character journal written in dialect',C:'Structured worksheet'},
+    note:'Builds from a single metaphor (Week 1) to extended metaphor across a whole narrative, and introduces dialect with an emphasis on respectful representation.' },
+  { week:5, theme:'Family Expectations and Identity', text:'Two Kinds', author:'Amy Tan', devices:['Conflict (3 types)','Theme'], grammar:'Pronoun Usage',
+    discussion:['Who decides who you are?','How does conflict reveal the story\u2019s message?','How do cultural expectations create pressure?'],
+    stations:['Expectations Role-Play: family scenarios','Two Kinds Collage: inside/outside self','Music & Identity: sound representation','Modern Connections: current pressures'],
+    homework:{A:'Identity essay analyzing the three conflicts',B:'Dialogue showing both perspectives',C:'Structured worksheet'},
+    note:'Moves from device-spotting to the harder skill of theme: students learn how the three conflict types generate a story\u2019s meaning rather than just labeling them.' },
+  { week:6, theme:'Heritage and Respect', text:'Everyday Use', author:'Alice Walker', devices:['Symbolism','Point of View'], grammar:'Apostrophes for Possession',
+    discussion:['Who should get the quilts?','Is Mama a reliable narrator? How would the story change from Dee\u2019s POV?','Living tradition vs. museum piece.'],
+    stations:['Quilt Square Creation: personal heritage symbols','Living vs. Display Debate: role-play','Heritage Storytelling: family tradition sharing','Modern Heritage: digital vs. physical'],
+    homework:{A:'Heritage essay with symbolism analysis',B:'POV rewrite from Dee\u2019s perspective',C:'Structured worksheet'},
+    note:'Revisits symbolism (now familiar from Week 2) and layers in point of view, asking students to question narrator reliability for the first time.' },
+  { week:7, theme:'Tradition and Wisdom', text:'The Medicine Bag', author:'Virginia Driving Hawk Sneve', devices:['Foreshadowing','Tradition'], grammar:'Adjectives vs. Adverbs',
+    discussion:['What details hint at the ending?','How is wisdom exchanged across generations?','Tradition vs. modernity.'],
+    stations:['Create a Medicine Bag: personal meaningful items','Wisdom Keeper Interview: plan an elder interview','Tradition Bridge: old-to-new connections','Wisdom in Action: modern ceremonies'],
+    homework:{A:'Foreshadowing detective analysis',B:'Creative wisdom expression / modern medicine bag design',C:'Structured worksheet'},
+    note:'Introduces foreshadowing as an active reading skill (hunting for clues) and centers an authentic Native American voice that corrects stereotypes.' },
+  { week:8, theme:'Miscommunication and Compassion', text:'A Day\u2019s Wait', author:'Ernest Hemingway', devices:['Minimalism','Subtext'], grammar:'Run-on Sentences',
+    discussion:['Where could this misunderstanding have been fixed?','What is the boy\u2019s internal struggle that goes unsaid?','Modern misunderstandings.'],
+    stations:['Clarification Practice: communication phrases','Emotion Expression: feeling identification','Miscommunication Fixes: scenario solutions','Comfort Strategies: helping others'],
+    homework:{A:'Misunderstanding story analysis',B:'Dialogue rewrite with added clarity',C:'Structured worksheet'},
+    note:'Teaches reading between the lines via Hemingway\u2019s iceberg theory \u2014 subtext is a sophisticated skill scaffolded here by an extremely short, simple text.' },
+  { week:9, theme:'Individuality vs. Conformity', text:'Seventh Grade', author:'Gary Soto', devices:['Internal Monologue','Dramatic Irony'], grammar:'Quotation Marks',
+    discussion:['When are you most yourself?','Why is Mr. Bueller\u2019s choice significant?','Authenticity vs. performance.'],
+    stations:['Authenticity vs. Performance: card sorting','Modern Victor: social media reality','Language of Trying: honest phrases','Rewrite the Scene: truth-telling version'],
+    homework:{A:'Reflection on authenticity with dialogue',B:'Internal monologue story',C:'Structured worksheet'},
+    note:'Pairs internal monologue with dramatic irony \u2014 students track the gap between what a character says and what the reader knows, in a high-engagement, relatable scenario.' },
+  { week:10, theme:'Imagination and Reality', text:'The Secret Life of Walter Mitty', author:'James Thurber', devices:['Contrast','Escapism'], grammar:'Homophones',
+    discussion:['Where does your mind wander?','Why do we daydream \u2014 healthy vs. unhealthy escape?','Modern escape methods.'],
+    stations:['Dream Journal Creation: alter-ego profiles','Reality Improvement: practical solutions','Healthy Escape Arts: creative expression','Dream-Reality Bridge: making dreams possible'],
+    homework:{A:'Dream analysis essay',B:'Modern Mitty story',C:'Structured worksheet'},
+    note:'Uses the contrast between fantasy and reality to teach structural reading; the two-track narrative is mapped with color-coding for visual learners.' },
+  { week:11, theme:'American Humor and Dreams', text:'The Celebrated Jumping Frog of Calaveras County', author:'Mark Twain', devices:['Frame Narrative','Tall Tale'], grammar:'Verb Tense Consistency',
+    discussion:['Where does Jim Smiley fall on the American Dream ladder?','How does the story-within-a-story structure work?','Modern get-rich-quick schemes: dream vs. delusion.'],
+    stations:['Modern Tall Tales: current legends','Frog Jump Championship: actual competition','Con Artist Museum: trick awareness','Dialect Translation: language evolution'],
+    homework:{A:'Tall tale analysis essay',B:'Modern competition story',C:'Structured worksheet'},
+    note:'Introduces the more complex frame-narrative structure through humor, keeping cognitive load manageable by anchoring it in an absurd, funny tall tale.' },
+  { week:12, theme:'Grace and Lost Connections', text:'Early Autumn', author:'Langston Hughes', devices:['Minimalism','Unspoken Emotion'], grammar:'Paragraph Structure',
+    discussion:['When is letting go an act of grace?','What is communicated in the silences and body language?','Alternative endings.'],
+    stations:['Letters Never Sent: unspoken words','Memory Box Creation: what to keep/release','Grace in Motion: movement expression','Modern Reunions: updated encounters'],
+    homework:{A:'Redemption story with grace',B:'Brief encounter creation / unsent letter project',C:'Structured worksheet'},
+    note:'Returns to minimalism (Week 8) at a higher level \u2014 now applied to adult emotion and loss \u2014 pairing it with paragraph-structure grammar to build composition skills.' },
+  { week:13, theme:'Too Much of a Good Thing', text:'Christmas Every Day', author:'William Dean Howells', devices:['Satire','Cause and Effect'], grammar:'Complex Sentences',
+    discussion:['What are the unintended consequences of the wish?','How does gentle satire teach a moral without preaching?','Modern excess examples.'],
+    stations:['Modern Wish Lab: current excess scenarios','Reverse Engineering: problem to cause','Wisdom Stories: \u201ctoo much\u201d tales','Balance Art: moderation visuals'],
+    homework:{A:'Consequence essay on excess',B:'Modern fairy tale creation',C:'Structured worksheet'},
+    note:'Introduces satire and the cause-effect chain; the escalating-consequences structure pairs naturally with the complex-sentence grammar focus.' },
+  { week:14, theme:'Science Fiction and War', text:'The Defenders (abridged)', author:'Philip K. Dick', devices:['Dystopia','Deception'], grammar:'Active vs. Passive Voice',
+    discussion:['Who are the real defenders?','Are some deceptions necessary?','Peace through lies? Modern propaganda parallels.'],
+    stations:['Truth Layers: peel back deceptions','Robot Dilemma: ethical programming','War Propaganda: create/analyze','Surface World: imagine the reveal'],
+    homework:{A:'Deception analysis essay',B:'Robot perspective story',C:'Structured worksheet'},
+    note:'First dystopia unit; the active/passive voice grammar focus ties directly to the theme of hidden responsibility and propaganda language.' },
+  { week:15, theme:'Hard Work and Success', text:'Up From Slavery (excerpt)', author:'Booker T. Washington', devices:['Autobiography','Inspiration'], grammar:'Topic Sentences',
+    discussion:['What does success mean?','Why is the cleaning test significant \u2014 character vs. intelligence?','Modern applications.'],
+    stations:['Goal Ladder Creation: personal success steps','Work with Dignity: excellence practice','Modern Washington: current barriers','Success Stories: peer interviews'],
+    homework:{A:'Success analysis essay',B:'Personal success plan',C:'Structured worksheet'},
+    note:'Introduces autobiography as a genre and primary-source nonfiction; topic-sentence instruction begins the composition build toward essay writing.' },
+  { week:16, theme:'Migration and Family', text:'The Circuit', author:'Francisco Jim\u00e9nez', devices:['Circular Structure','Metaphor'], grammar:'Prepositions of Movement',
+    discussion:['How does the trap of the circuit work?','How does the ending mirror the beginning, and why?','Breaking cycles.'],
+    stations:['Language Journey: bilingual experience','Packing Simulation: quick decisions','School Interruption: unfinished projects','Community Mapping: resources for newcomers'],
+    homework:{A:'Perspective essay on interruption',B:'Modern circuit story / journey map',C:'Structured worksheet'},
+    note:'Teaches narrative structure as meaning \u2014 the circular form embodies the theme of being trapped in a cycle, an advanced structural-analysis skill.' },
+  { week:17, theme:'Cultural Identity and Food', text:'The All-American Slurp', author:'Lensey Namioka', devices:['Humor','Cultural Contrast'], grammar:'Transitions',
+    discussion:['How are food and identity connected?','How can embarrassment lead to growth?','Cultural code-switching; finding middle ground.'],
+    stations:['Etiquette Exchange: cultural dining rules','Funny Food Stories: share experiences','Adaptation Timeline: adjustment stages','Cultural Bridge Building: common ground'],
+    homework:{A:'Cultural contrast essay',B:'Embarrassing moment story',C:'Structured worksheet'},
+    note:'Uses humor and contrast to handle cultural-identity themes with lightness; transitions grammar supports the contrast-and-comparison writing the theme invites.' },
+  { week:18, theme:'Love and Transformation', text:'The Velveteen Rabbit', author:'Margery Williams', devices:['Allegory','Transformation'], grammar:'Metaphorical Language',
+    discussion:['What makes something \u201creal\u201d?','What is love\u2019s cost and reward?','Skin Horse philosophy; modern \u201cbecoming real.\u201d'],
+    stations:['Real vs. Fake: authenticity exploration','Love Letters: to what makes us real','Transformation Timeline: personal growth','Wisdom Quotes: Skin Horse sayings'],
+    homework:{A:'Allegory analysis essay',B:'Modern velveteen story',C:'Structured worksheet'},
+    note:'Introduces allegory \u2014 reading a whole story as a deeper meaning \u2014 via a familiar, gentle text, often timed near Valentine\u2019s Day for thematic resonance.' },
+  { week:19, theme:'Dreams and Justice', text:'I Have a Dream (excerpt + video)', author:'Martin Luther King Jr.', devices:['Repetition (Anaphora)','Allusion'], grammar:'Parallel Structure',
+    discussion:['What is your dream for America?','How does anaphora build momentum and emotional impact?','Dreams then vs. now; progress evaluation.'],
+    stations:['Dream Speech Writing: your vision','Repetition Practice: powerful phrases','Allusion Hunt: references found','Justice Timeline: then to now'],
+    homework:{A:'Dream speech creation',B:'Rhetorical device analysis',C:'Structured worksheet'},
+    note:'Brings in rhetoric and a multimodal text (speech + video); parallel-structure grammar maps exactly onto the anaphora students are analyzing.' },
+  { week:20, theme:'Humor and Family Chaos', text:'The Night the Bed Fell', author:'James Thurber', devices:['Humor Techniques','Exaggeration / Hyperbole'], grammar:'Compound-Complex Sentences',
+    discussion:['Why is chaos funny?','How does exaggeration and a chain reaction build comedy?','Is the narrator reliable?'],
+    stations:['Family Chaos Chronicles: your funny disaster','Exaggeration Practice: make it bigger','Chain Reaction Creation: domino stories','Comic Timing: building the laugh'],
+    homework:{A:'Family chaos story with exaggeration',B:'Humor technique analysis',C:'Structured worksheet'},
+    note:'Returns to Thurber (Week 10) to study humor mechanics explicitly; the compound-complex sentence focus matches the escalating, multi-clause comedy.' },
+  { week:21, theme:'Survival and Nature', text:'To Build a Fire', author:'Jack London', devices:['Naturalism','Setting as Character'], grammar:'Precise Language',
+    discussion:['What were the fatal mistakes?','How is nature an indifferent antagonist?','Respect for nature; modern survival scenarios.'],
+    stations:['Survival Planning: better decisions','Setting Description: nature as enemy','Temperature Timeline: countdown creation','Modern Warnings: nature respect'],
+    homework:{A:'Nature antagonist story',B:'Setting analysis essay',C:'Structured worksheet'},
+    note:'Introduces naturalism and the idea of setting functioning as a character; precise-language grammar mirrors London\u2019s scientific, exact description style.' },
+  { week:22, theme:'Pride and Loss', text:'The Scarlet Ibis', author:'James Hurst', devices:['Symbolism','Foreshadowing'], grammar:'Imagery and Description',
+    discussion:['What is the brother\u2019s motivation \u2014 pride vs. love?','How do the ibis, the storm, and the color red work as parallel symbols?','Was this tragedy preventable?'],
+    stations:['Symbol Creation: parallel stories','Foreshadowing Hunt: finding clues','Brother\u2019s Journal: internal conflict','Alternative Ending: without pride'],
+    homework:{A:'Symbol analysis essay',B:'Parallel story creation',C:'Structured worksheet'},
+    note:'Capstone device week \u2014 combines symbolism and foreshadowing (both taught earlier) at full intensity, asking students to track parallel symbols across an emotionally demanding text.' },
+  { week:23, theme:'Technology and Isolation', text:'The Fun They Had', author:'Isaac Asimov', devices:['Science Fiction','Irony'], grammar:'Future Tense',
+    discussion:['What is lost with technology?','Why is the title ironic?','Current parallels; the balance needed.'],
+    stations:['Future School Design: predictions','Technology Balance: pros/cons chart','Human Connection: what can\u2019t be replaced','Time Capsule: message to 2157'],
+    homework:{A:'Future school story',B:'Technology impact analysis',C:'Structured worksheet'},
+    note:'Returns to science fiction as social commentary; the future-tense grammar focus is a natural fit for a story imagining school in 2157.' },
+  { week:24, theme:'American Poetry', text:'Whitman focus (with brief Bradstreet & Poe snippets)', author:'Walt Whitman, Anne Bradstreet, Edgar Allan Poe', devices:['Free Verse','American Voice'], grammar:'Line Breaks',
+    discussion:['What makes poetry American?','How did the American poetic voice evolve across these three poets?','Personal vs. universal voice.'],
+    stations:['Free Verse Creation: your song of self','Poetry Timeline: American evolution','Voice Comparison: three poets','Modern American: today\u2019s voice'],
+    homework:{A:'American voice poem',B:'Poetry evolution essay',C:'Structured worksheet'},
+    note:'Bookends the year with poetry (it opened with Week 1\u2019s Guest), now contrasting formal, musical, and free-verse styles to show the evolution of American voice.' },
+  { week:25, theme:'Individual vs. Society', text:'The Pedestrian', author:'Ray Bradbury', devices:['Dystopia','Symbolism'], grammar:'Semicolons and Colons',
+    discussion:['What are modern \u201cwalking\u201d equivalents?','How does walking function as a symbol of free thought and resistance?','Technology freedom audit.'],
+    stations:['Modern Mead\u2019s Journal: why I walk','Freedom Manifesto: what we won\u2019t give up','Walk Documentation: noticing practice','2053 News Report: underground resistance'],
+    homework:{A:'Freedom analysis essay',B:'Modern pedestrian story',C:'Structured worksheet'},
+    note:'Final literature week; combines dystopia and symbolism (both now familiar) into a sophisticated individual-vs-society analysis as a year-end synthesis.' },
+  { week:26, theme:'Course Reflection & Presentations \u2014 Round 1', text:'Year Review and First Presentations', author:null, devices:['Synthesis','Presentation skills'], grammar:null,
+    discussion:null, stations:null, homework:null,
+    structure:[{segment:'Opening and year review',minutes:10},{segment:'Student presentations (6 students @ 5 min)',minutes:30},{segment:'Peer feedback and discussion',minutes:5},{segment:'Preview of next week',minutes:5}],
+    reqTitle:'Presentation requirements', reqs:['5\u20137 minutes','Choose a favorite work from the year','Identify and analyze 2+ literary devices','Make a personal connection','Include a visual element'],
+    note:'Assessment by synthesis: students demonstrate mastery by independently selecting and analyzing devices, rather than through a test \u2014 UDL-aligned multiple means of expression.' },
+  { week:27, theme:'Final Presentations & Celebration', text:'Final Presentations and Celebration', author:null, devices:['Synthesis','Presentation skills','Portfolio'], grammar:null,
+    discussion:null, stations:null, homework:null,
+    structure:[{segment:'Opening celebration',minutes:5},{segment:'Final presentations (7 students @ 5 min)',minutes:35},{segment:'Awards and recognition',minutes:5},{segment:'Course closure',minutes:5}],
+    reqTitle:'Portfolio requirements', reqs:['Best literary analysis essay','Favorite creative piece','Most improved work','Literary device reference guide','Reflection letter on growth'],
+    note:'Closes the program with a portfolio defense \u2014 students assemble a body of evidence across the year, modeling authentic, standards-based assessment.' },
+];
+
+const ORD = ['','1st','2nd','3rd','4th','5th','6th'];
+
+class Component extends DCLogic {
+  state = { thread: null, open: null, path: 'A' };
+
+  setThread(key) { this.setState({ thread: this.state.thread === key ? null : key }); }
+  openWeek(n) { this.setState({ open: n, path: 'A' }); }
+  closeDrawer() { this.setState({ open: null }); }
+  setPath(k) { this.setState({ path: k }); }
+
+  splitStation(s) {
+    const i = s.indexOf(':');
+    if (i < 0) return { title: s, rest: '' };
+    return { title: s.slice(0, i), rest: s.slice(i) };
+  }
+
+  renderVals() {
+    const thread = this.state.thread;
+    const tdef = thread ? THREADS[thread] : null;
+
+    const chipBase = 'cursor:pointer;font:inherit;font-size:13px;font-weight:600;padding:8px 15px;border-radius:100px;transition:all .18s;white-space:nowrap;';
+    const chips = [{ key: null, label: 'The full arc' }].concat(
+      Object.keys(THREADS).map(k => ({ key: k, label: THREADS[k].label }))
+    ).map(c => {
+      const active = this.state.thread === c.key;
+      const style = chipBase + (active
+        ? 'background:#b4452f;color:#fff;border:1px solid #b4452f;'
+        : 'background:#fffdf8;color:#564e43;border:1px solid #ddd3c0;');
+      return { key: c.key, label: c.label, onClick: () => this.setThread(c.key), style };
+    });
+
+    let arcCaption;
+    if (tdef) {
+      arcCaption = tdef.note + '  (' + tdef.weeks.length + ' weeks highlighted)';
+    } else {
+      arcCaption = 'Twenty-seven weeks, ordered so each text builds on the last. Pick a thread above to watch a single device return across the year.';
+    }
+
+    const tiles = WEEKS.map(w => {
+      let order = 0, dim = false;
+      if (tdef) {
+        const idx = tdef.weeks.indexOf(w.week);
+        if (idx >= 0) order = idx + 1; else dim = true;
+      }
+      return {
+        week: w.week,
+        num: String(w.week).padStart(2, '0'),
+        theme: w.theme,
+        text: w.text,
+        author: w.author || 'Reflection & presentations',
+        devices: w.devices,
+        threaded: order > 0,
+        orderLabel: order > 0 ? (ORD[order] + ' of ' + tdef.weeks.length) : '',
+        opacity: dim ? 0.26 : 1,
+        onClick: () => this.openWeek(w.week),
+      };
+    });
+
+    // drawer detail
+    let d = null;
+    if (this.state.open != null) {
+      const w = WEEKS.find(x => x.week === this.state.open);
+      const ap = this.state.path;
+      const paths = w.homework ? ['A','B','C'].map(k => {
+        const active = ap === k;
+        const c = PATHS[k];
+        const btnStyle = 'flex:1;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 8px;border-radius:10px;transition:all .18s;'
+          + (active
+            ? ('background:' + c.color + ';color:#fff;border:1px solid ' + c.color + ';')
+            : 'background:#fffdf8;color:#7a7163;border:1px solid #ddd3c0;');
+        return { key: k, type: c.type, onClick: () => this.setPath(k), btnStyle };
+      }) : [];
+      const activeC = PATHS[ap];
+      d = {
+        num: String(w.week).padStart(2, '0'),
+        theme: w.theme,
+        text: w.text,
+        author: w.author || '',
+        hasAuthor: !!w.author,
+        devices: w.devices || [],
+        grammar: w.grammar || '',
+        hasGrammar: !!w.grammar,
+        discussion: (w.discussion || []).map((q, i) => ({ n: i + 1, text: q })),
+        hasDiscussion: !!(w.discussion && w.discussion.length),
+        stations: (w.stations || []).map(s => this.splitStation(s)),
+        hasStations: !!(w.stations && w.stations.length),
+        hasHomework: !!w.homework,
+        paths,
+        activeKey: ap,
+        activeType: activeC.type,
+        activeTask: w.homework ? w.homework[ap] : '',
+        activeNote: activeC.note,
+        activeColor: activeC.color,
+        hasReqs: !!(w.reqs && w.reqs.length),
+        reqTitle: w.reqTitle || '',
+        reqs: w.reqs || [],
+        hasStructure: !!(w.structure && w.structure.length),
+        structure: w.structure || [],
+        designNote: w.note,
+      };
+    }
+
+    return {
+      chips,
+      arcCaption,
+      tiles,
+      open: this.state.open != null,
+      d: d || {},
+      closeDrawer: () => this.closeDrawer(),
+    };
+  }
+}
+</script>
+</body>
+</html>
